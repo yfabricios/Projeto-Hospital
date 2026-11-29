@@ -1,6 +1,7 @@
 from templates.manterclienteui import ManterClienteUI
 from templates.manterservicoui import ManterServicoUI
 from templates.manterhorarioui import ManterHorarioUI
+from templates.mostraragendasemana import MostrarAgendaSemanaUI
 from templates.manterprofissionalui import ManterProfissionalUI
 from templates.manteratendimentoui import ManterAtendimentoUI
 from templates.abrircontaui import AbrirContaUI
@@ -29,6 +30,7 @@ class IndexUI:
                 "Cadastro de Clientes",
                 "Cadastro de Serviços",
                 "Cadastro de Horários",
+                "Mostrar agenda da semana",
                 "Cadastro de Profissionais",
                 "Cadastro de Atendimentos",
                 "Visualizar perfil",
@@ -40,6 +42,7 @@ class IndexUI:
         if op == "Cadastro de Clientes": ManterClienteUI.main()
         if op == "Cadastro de Serviços": ManterServicoUI.main()
         if op == "Cadastro de Horários": ManterHorarioUI.main()
+        if op == "Mostrar agenda da semana": MostrarAgendaSemanaUI.main()
         if op == "Cadastro de Profissionais": ManterProfissionalUI.main()
         if op == "Cadastro de Atendimentos": ManterAtendimentoUI.main()
         if op == "Visualizar perfil": VisualizarPerfilUI.main()
