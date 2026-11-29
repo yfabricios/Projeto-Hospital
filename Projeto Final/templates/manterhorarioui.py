@@ -55,7 +55,7 @@ class ManterHorarioUI:
                 time.sleep(2)
                 st.rerun()
             except ValueError as e:
-                st.error('Erro na validação: ', e)
+                st.error(f"Erro na validação: {e}")
 
     def atualizar():
         horarios = Service.horario_listar()
@@ -94,7 +94,7 @@ class ManterHorarioUI:
                     time.sleep(2)
                     st.rerun()
                 except ValueError as e:
-                    st.error('Erro na validação: ', e)
+                    st.error(f"Erro na validação: {e}")
 
 
     def excluir():
@@ -109,4 +109,4 @@ class ManterHorarioUI:
                     time.sleep(2)
                     st.rerun()
                 except ValueError as e:
-                    st.error('Erro na validação: ', e)
+                    st.error(f"Erro na validação: {e}")

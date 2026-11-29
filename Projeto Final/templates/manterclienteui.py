@@ -26,9 +26,18 @@ class ManterClienteUI:
         email = st.text_input("Informe o e-mail")
         fone = st.text_input("Informe o fone")
         senha = st.text_input("Informe a senha", type="password")
+        foto = st.file_uploader(
+            "Adicionar foto do cliente",
+            type=["jpg", "jpeg", "png"],
+            help="Clique em Procurar arquivos para escolher uma foto JPG ou PNG.",
+            key="cliente_foto_inserir",
+        )
+        if foto:
+            st.image(foto, width=150, caption="Pré-visualização da foto")
+
         if st.button("Inserir"):
             try:
-                Service.cliente_inserir(nome, email, fone, senha)
+                Service.cliente_inserir(nome, email, fone, senha, foto.getvalue() if foto else None)
                 st.success("Cliente inserido com sucesso")
                 time.sleep(2)
                 st.rerun()
@@ -44,10 +53,25 @@ class ManterClienteUI:
             email = st.text_input("Novo e-mail", op.get_email())
             fone = st.text_input("Novo fone", op.get_fone())
             senha = st.text_input("Nova senha", op.get_senha(), type="password")
+
+            if op.get_foto():
+                st.image(op.get_foto(), width=150, caption="Foto atual")
+            foto = st.file_uploader(
+                "Escolher nova foto (opcional)",
+                type=["jpg", "jpeg", "png"],
+                help="Clique em Procurar arquivos para substituir a foto atual.",
+                key=f"cliente_foto_atualizar_{op.get_id()}",
+            )
+            if foto:
+                st.image(foto, width=150, caption="Pré-visualização da nova foto")
+
             if st.button("Atualizar"):
                 try:
                     id = op.get_id()
-                    Service.cliente_atualizar(id, nome, email, fone, senha)
+                    Service.cliente_atualizar(
+                        id, nome, email, fone, senha,
+                        foto.getvalue() if foto else None,
+                    )
                     st.success("Cliente atualizado com sucesso")
                     time.sleep(2)
                     st.rerun()

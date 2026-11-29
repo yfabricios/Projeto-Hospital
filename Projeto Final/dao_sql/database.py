@@ -29,7 +29,8 @@ class Database:
                 nome TEXT NOT NULL,
                 email TEXT NOT NULL,
                 fone TEXT,
-                senha TEXT NOT NULL
+                senha TEXT NOT NULL,
+                foto BLOB
             );
         """)
 
@@ -40,9 +41,11 @@ class Database:
                 nome TEXT NOT NULL,
                 email TEXT NOT NULL,
                 especialidade TEXT NULL,
-                senha TEXT NOT NULL
+                senha TEXT NOT NULL,
+                foto BLOB
             );
         """)
+        cls.garantir_colunas_foto(cls.conn)
 
         # --------------------- Tabela Servico ---------------------
         cls.execute("""
@@ -102,6 +105,17 @@ class Database:
                 "REFERENCES profissional(id)"
             )
             conn.commit()
+
+    @staticmethod
+    def garantir_colunas_foto(conn):
+        for tabela in ("cliente", "profissional"):
+            colunas = {
+                coluna[1]
+                for coluna in conn.execute(f"PRAGMA table_info({tabela})").fetchall()
+            }
+            if colunas and "foto" not in colunas:
+                conn.execute(f"ALTER TABLE {tabela} ADD COLUMN foto BLOB")
+        conn.commit()
 
     @staticmethod
     def garantir_colunas_atendimento(conn):

@@ -10,10 +10,23 @@ class PerfilClienteUI:
         email = st.text_input("Informe o novo e-mail", op.get_email())
         fone = st.text_input("Informe o novo fone", op.get_fone())
         senha = st.text_input("Informe a nova senha", op.get_senha(), type="password")
+        if op.get_foto():
+            st.image(op.get_foto(), width=150, caption="Foto atual")
+        foto = st.file_uploader(
+            "Escolher nova foto (opcional)",
+            type=["jpg", "jpeg", "png"],
+            help="Clique em Procurar arquivos para substituir a foto atual.",
+            key=f"cliente_foto_perfil_{op.get_id()}",
+        )
+        if foto:
+            st.image(foto, width=150, caption="Pré-visualização da nova foto")
         if st.button("Atualizar"):
             try:
                 id = op.get_id()
-                Service.cliente_atualizar(id, nome, email, fone, senha)
+                Service.cliente_atualizar(
+                    id, nome, email, fone, senha,
+                    foto.getvalue() if foto else None,
+                )
                 st.success("Cliente atualizado com sucesso")
                 time.sleep(2)
                 st.rerun()

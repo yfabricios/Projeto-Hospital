@@ -6,28 +6,33 @@ class ProfissionalDAO(DAO):
     def inserir(cls, obj):
         cls.abrir()
         sql = """
-            INSERT INTO profissional (nome, email, especialidade, senha)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO profissional (nome, email, especialidade, senha, foto)
+            VALUES (?, ?, ?, ?, ?)
         """
-        cls.execute(sql, (obj.get_nome(), obj.get_email(), obj.get_especialidade(), obj.get_senha()))
+        cls.execute(sql, (obj.get_nome(), obj.get_email(), obj.get_especialidade(), obj.get_senha(), obj.get_foto()))
         cls.fechar()
 
     @classmethod
     def listar(cls):
         cls.abrir()
-        sql = "SELECT * FROM profissional"
+        sql = "SELECT id, nome, email, especialidade, senha, foto FROM profissional"
         cursor = cls.execute(sql)
 
         rows = cursor.fetchall()
-        objs = [Profissional(id, nome, email, especialidade, senha)
-                for (id, nome, email, especialidade, senha) in rows]
+        objs = [
+            Profissional(id, nome, email, especialidade, senha, foto)
+            for (id, nome, email, especialidade, senha, foto) in rows
+        ]
         cls.fechar()
         return objs
 
     @classmethod
     def listar_id(cls, id):
         cls.abrir()
-        sql = "SELECT * FROM profissional WHERE id = ?"
+        sql = (
+            "SELECT id, nome, email, especialidade, senha, foto "
+            "FROM profissional WHERE id = ?"
+        )
         cursor = cls.execute(sql, (id,))
         row = cursor.fetchone()
         obj = Profissional(*row) if row else None
@@ -38,7 +43,7 @@ class ProfissionalDAO(DAO):
     def atualizar(cls, obj):
         cls.abrir()
         sql = """
-            UPDATE profissional SET nome=?, email=?, especialidade=?, senha=?
+            UPDATE profissional SET nome=?, email=?, especialidade=?, senha=?, foto=?
             WHERE id=?
         """
         cls.execute(sql, (
@@ -46,6 +51,7 @@ class ProfissionalDAO(DAO):
             obj.get_email(),
             obj.get_especialidade(),
             obj.get_senha(),
+            obj.get_foto(),
             obj.get_id(),
         ))
         cls.fechar()

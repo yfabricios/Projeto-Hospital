@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 
 class Service:
     @staticmethod
-    def cliente_inserir(nome, email, fone, senha):
+    def cliente_inserir(nome, email, fone, senha, foto=None):
         if email == "admin": raise ValueError('E-mail reservado para o admin')
 
         for obj in Service.cliente_listar():
@@ -22,7 +22,7 @@ class Service:
         for obj in Service.profissional_listar():
             if obj.get_email() == email: raise ValueError("E-mail já cadastrado em um profissonal")
 
-        obj = Cliente(0, nome, email, fone, senha)
+        obj = Cliente(0, nome, email, fone, senha, foto)
         ClienteDAO().inserir(obj)
 
     @staticmethod
@@ -35,7 +35,7 @@ class Service:
         return ClienteDAO().listar_id(id)
     
     @staticmethod
-    def cliente_atualizar(id, nome, email, fone, senha):
+    def cliente_atualizar(id, nome, email, fone, senha, foto=None):
         if email == "admin": raise ValueError('E-mail reservado para o admin')
 
         for obj in Service.cliente_listar():
@@ -44,7 +44,10 @@ class Service:
         for obj in Service.profissional_listar():
             if obj.get_email() == email: raise ValueError("E-mail já cadastrado em um profissonal")
 
-        obj = Cliente(id, nome, email, fone, senha)
+        atual = Service.cliente_listar_id(id)
+        if foto is None and atual is not None:
+            foto = atual.get_foto()
+        obj = Cliente(id, nome, email, fone, senha, foto)
         ClienteDAO().atualizar(obj)
 
     @staticmethod
@@ -206,7 +209,7 @@ class Service:
             inicial += inter
 
     @staticmethod
-    def profissional_inserir(nome, email, especialidade, senha):
+    def profissional_inserir(nome, email, especialidade, senha, foto=None):
         if email == "admin": 
             raise ValueError('E-mail reservado para o admin')
 
@@ -218,7 +221,7 @@ class Service:
             if obj.get_email() == email: 
                 raise ValueError("E-mail já cadastrado em outro profissional")
             
-        obj = Profissional(0, nome, email, especialidade, senha)
+        obj = Profissional(0, nome, email, especialidade, senha, foto)
         ProfissionalDAO().inserir(obj)
 
     @staticmethod
@@ -230,7 +233,7 @@ class Service:
     def profissional_listar_id(id):
         return ProfissionalDAO().listar_id(id)
     @staticmethod
-    def profissional_atualizar(id, nome, email, especialidade, senha):
+    def profissional_atualizar(id, nome, email, especialidade, senha, foto=None):
         if email == "admin": 
             raise ValueError('E-mail reservado para o admin')
 
@@ -242,7 +245,10 @@ class Service:
             if obj.get_id() != id and obj.get_email() == email: 
                 raise ValueError("E-mail já cadastrado em outro profissional")
             
-        obj = Profissional(id, nome, email, especialidade, senha)
+        atual = Service.profissional_listar_id(id)
+        if foto is None and atual is not None:
+            foto = atual.get_foto()
+        obj = Profissional(id, nome, email, especialidade, senha, foto)
         ProfissionalDAO().atualizar(obj)
 
     @staticmethod

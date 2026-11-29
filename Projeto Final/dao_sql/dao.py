@@ -1,5 +1,6 @@
 import sqlite3
 from pathlib import Path
+from dao_sql.database import Database
 
 class DAO:
     conn = None
@@ -9,6 +10,7 @@ class DAO:
     def abrir(cls):
         cls.conn = sqlite3.connect(cls.nome_bd)
         cls.conn.execute("PRAGMA foreign_keys = ON")
+        Database.garantir_colunas_foto(cls.conn)
 
     @classmethod
     def fechar(cls):

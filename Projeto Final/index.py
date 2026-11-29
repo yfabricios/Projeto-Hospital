@@ -7,6 +7,7 @@ from templates.abrircontaui import AbrirContaUI
 from templates.loginui import LoginUI
 from templates.perfilclienteui import PerfilClienteUI
 from templates.perfilprofissionalui import PerfilProfissionalUI
+from templates.visualizarperfil import VisualizarPerfilUI
 from templates.agendarservicoui import AgendarServicoUI
 from templates.abriragendaui import AbrirAgendaUI
 from templates.visualizaragendaui import VisualizarAgendaUI
@@ -30,6 +31,7 @@ class IndexUI:
                 "Cadastro de Horários",
                 "Cadastro de Profissionais",
                 "Cadastro de Atendimentos",
+                "Visualizar perfil",
                 "Totalizar atendimentos",
                 "Totalizar profissional",
                 "Alterar senha",
@@ -40,6 +42,7 @@ class IndexUI:
         if op == "Cadastro de Horários": ManterHorarioUI.main()
         if op == "Cadastro de Profissionais": ManterProfissionalUI.main()
         if op == "Cadastro de Atendimentos": ManterAtendimentoUI.main()
+        if op == "Visualizar perfil": VisualizarPerfilUI.main()
         if op == "Totalizar atendimentos": TotalizarAtendimentoUI.main()
         if op == "Totalizar profissional": TotalizarProfissionalUI.main()
         if op == "Alterar senha": ADMAlterarSenhaUI.main()
@@ -70,14 +73,16 @@ class IndexUI:
         if st.session_state["menu_visitante_op"] == "Entrar": LoginUI.main()
         if st.session_state["menu_visitante_op"] == "Criar Nova Conta": AbrirContaUI.main()
     def menu_cliente():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Agendar Serviço", "Meus Serviços", "Pagar Atendimento"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Meu Perfil", "Agendar Serviço", "Meus Serviços", "Pagar Atendimento"])
         if op == "Meus Dados": PerfilClienteUI.cliente_main()
+        if op == "Meu Perfil": VisualizarPerfilUI.main()
         if op == "Agendar Serviço": AgendarServicoUI.main()
         if op == "Meus Serviços": VisualizarServicosUI.main()
         if op == "Pagar Atendimento": PagarAtendimentoUI.main()
     def menu_profissional():
-        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Abrir Agenda", "Minha Agenda", "Confirmar Serviço", "Registrar Atendimento", "Totalizar meus atendimentos"])
+        op = st.sidebar.selectbox("Menu", ["Meus Dados", "Meu Perfil", "Abrir Agenda", "Minha Agenda", "Confirmar Serviço", "Registrar Atendimento", "Totalizar meus atendimentos"])
         if op == "Meus Dados": PerfilProfissionalUI.profissional_main()
+        if op == "Meu Perfil": VisualizarPerfilUI.main()
         if op == "Abrir Agenda": AbrirAgendaUI.main()
         if op == "Minha Agenda": VisualizarAgendaUI.main()
         if op == "Confirmar Serviço": ConfirmarServicoUI.main()
