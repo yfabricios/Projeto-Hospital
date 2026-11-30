@@ -4,7 +4,7 @@ import time
 
 class ADMAlterarSenhaUI:
     def main():
-        st.header("Alterar senha")
+        st.header(":red[Alterar senha]")
         op = Service.cliente_listar_id(st.session_state["usuario_id"])
         senha = st.text_input("Informe a nova senha", op.get_senha(), type="password")
         if st.button("Atualizar"): 

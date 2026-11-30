@@ -3,7 +3,7 @@ from service import Service
 
 class VisualizarPerfilUI:
     def main():
-        st.header("Visualizar perfil")
+        st.header(":red[Visualizar perfil]")
         if st.session_state["usuario_nome"] == "admin":
             tipo = st.selectbox("Tipo de usuário", ["Cliente", "Profissional"])
             if tipo == "Cliente": usuarios = Service.cliente_listar()

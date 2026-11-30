@@ -6,7 +6,7 @@ import time
 
 class VisualizarAgendaUI:
     def main():
-        st.header('Minha Agenda')
+        st.header(':red[Minha Agenda]')
         horarios = Service.profissional_visualizar_agenda(id_profissional=st.session_state['usuario_id'])
         if len(horarios) == 0: st.write('Nenhum horário cadastrado')
         else:

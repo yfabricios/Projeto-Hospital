@@ -5,7 +5,7 @@ from service import Service
 
 class ManterProfissionalUI:
     def main():
-        st.header("Cadastro de Profissionais")
+        st.header(":red[Cadastro de Profissionais]")
         tab1, tab2, tab3, tab4 = st.tabs(["Listar", "Inserir", "Atualizar", "Excluir"])
         with tab1: ManterProfissionalUI.listar()
         with tab2: ManterProfissionalUI.inserir()

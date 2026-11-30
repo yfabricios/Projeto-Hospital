@@ -6,7 +6,7 @@ import time
 
 class VisualizarServicosUI:
     def main():
-        st.header("Meus Serviços")
+        st.header(":red[Meus Serviços]")
         horarios = Service.cliente_visualizar_servicos(id_cliente=st.session_state["usuario_id"])
         if len(horarios) == 0: st.write("Nenhum horário cadastrado")
         else:

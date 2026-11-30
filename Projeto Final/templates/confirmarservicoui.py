@@ -4,7 +4,7 @@ import time
 
 class ConfirmarServicoUI:
     def main():
-        st.header("Confirmar Serviço")
+        st.header(":red[Confirmar Serviço]")
         horarios = Service.profissional_visualizar_agenda(st.session_state["usuario_id"])
         horarios_filtrados = []
         for h in horarios:

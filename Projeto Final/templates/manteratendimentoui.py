@@ -6,7 +6,7 @@ from datetime import datetime
 
 class ManterAtendimentoUI:
     def main():
-        st.header("Cadastro de Atendimentos")
+        st.header(":red[Cadastro de Atendimentos]")
         tab1, tab2, tab3, tab4 = st.tabs(["Listar", "Inserir", "Atualizar", "Excluir"])
         with tab1: ManterAtendimentoUI.listar()
         with tab2: ManterAtendimentoUI.inserir()

@@ -3,7 +3,7 @@ from service import Service
 
 class LoginUI:
     def main():
-        st.header("Login:")
+        st.header(":red[Login:]")
         email = st.text_input("Informe o e-mail")
         senha = st.text_input("Informe a senha", type="password")
         if st.button("Entrar", type="primary"):

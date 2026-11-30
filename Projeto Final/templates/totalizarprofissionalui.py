@@ -6,7 +6,7 @@ from service import Service
 
 class TotalizarProfissionalUI:
     def main():
-        st.header("Totalizar atendimentos profissional")
+        st.header(":red[Totalizar atendimentos profissional]")
 
         hoje = date.today()
         inicio_mes = hoje.replace(day=1)

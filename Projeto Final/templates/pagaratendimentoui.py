@@ -4,7 +4,7 @@ from service import Service
 
 class PagarAtendimentoUI:
     def main():
-        st.header("Pagar Atendimento")
+        st.header(":red[Pagar Atendimento]")
         atendimentos = Service.atendimento_listar()
         meus_atendimentos = []
         for a in atendimentos:

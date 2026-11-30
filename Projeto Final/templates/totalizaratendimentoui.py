@@ -24,7 +24,7 @@ class TotalizarAtendimentoUI:
             id_profissional = st.session_state["usuario_id"]
             nome_profissional = st.session_state["usuario_nome"]
 
-        st.header(f"Atendimentos de {nome_profissional}")
+        st.header(f":red[Atendimentos de {nome_profissional}]")
 
         hoje = date.today()
         inicio_mes = hoje.replace(day=1)

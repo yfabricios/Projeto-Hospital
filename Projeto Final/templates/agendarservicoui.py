@@ -4,7 +4,7 @@ import time
 
 class AgendarServicoUI:
     def main():
-        st.header("Agendar Serviço")
+        st.header(":red[Agendar Serviço]")
         profs = Service.profissional_listar()
         if len(profs) == 0: st.write("Nenhum profissional cadastrado")
         else:

@@ -5,7 +5,7 @@ from datetime import datetime
 
 class RegistrarAtendimentoUI:
     def main():
-        st.header("Registrar Atendimento")
+        st.header(":red[Registrar Atendimento]")
         horarios = Service.profissional_visualizar_agenda(st.session_state["usuario_id"])
         horarios_usados = {
             atendimento.get_id_horario()

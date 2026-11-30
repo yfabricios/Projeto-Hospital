@@ -6,7 +6,7 @@ from service import Service
 
 class MostrarAgendaSemanaUI:
     def main():
-        st.header("Agenda dos próximos sete dias")
+        st.header(":red[Agenda dos próximos sete dias]")
 
         hoje = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
         limite = hoje + timedelta(days=7)

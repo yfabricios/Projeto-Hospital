@@ -5,7 +5,7 @@ import time
 
 class AbrirAgendaUI:
     def main():
-        st.header("Abrir Minha Agenda")
+        st.header(":red[Abrir Minha Agenda]")
         data = st.text_input("Informe a data no formato dd/mm/aaaa", (datetime.now() + timedelta(days=1)).strftime("%d/%m/%Y"))
         horario_inicial = st.text_input("Informe o horário inicial no formato HH:MM", datetime.now().strftime("%H:00"))
         horario_final = st.text_input("Informe o horário final no formato HH:MM", (datetime.now() + timedelta(hours=1)).strftime("%H:00"))
