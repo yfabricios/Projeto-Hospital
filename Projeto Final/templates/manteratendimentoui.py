@@ -51,7 +51,7 @@ class ManterAtendimentoUI:
         total = st.number_input("Valor Total do Atendimento", value=float(sugestao_valor), format="%.2f")
         pago = st.checkbox("Pago?")
 
-        if st.button("Inserir"):
+        if st.button("Inserir", type="primary"):
             if horario is None:
                 st.error("Selecione um horário válido.")
             else:
@@ -85,7 +85,7 @@ class ManterAtendimentoUI:
             index_horario = next((i for i, c in enumerate(horarios) if c.get_id() == op.get_id_horario()), None)
             horario = st.selectbox("Informe o novo horário", horarios, index=index_horario)
             
-            if st.button("Atualizar"):
+            if st.button("Atualizar", type="primary"):
                 if horario is None:
                     st.error("Selecione um horário válido.")
                 else:
@@ -110,7 +110,7 @@ class ManterAtendimentoUI:
             st.write("Nenhum atendimento cadastrado")
         else:
             op = st.selectbox("Exclusão de Atendimentos", atendimentos)
-            if st.button("Excluir"):
+            if st.button("Excluir", type="primary"):
                 Service.atendimento_excluir(op.get_id())
                 st.success("Atendimento excluído com sucesso")
                 time.sleep(2)

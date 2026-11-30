@@ -34,7 +34,7 @@ class RegistrarAtendimentoUI:
             avaliacao = st.text_input("Informe a avaliação")
             prescricao = st.text_input("Informe a prescrição")
 
-            if st.button("Registrar"):
+            if st.button("Registrar", type="primary"):
                 Service.atendimento_inserir(
                     datetime.strptime(data, "%d/%m/%Y %H:%M"),
                     queixa_principal,

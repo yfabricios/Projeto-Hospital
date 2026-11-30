@@ -42,7 +42,7 @@ class ManterHorarioUI:
             else []
         )
         servico = st.selectbox("Informe o serviço", servicos, index=None)
-        if st.button("Inserir"):
+        if st.button("Inserir", type="primary"):
             try:
                 id_cliente = None
                 id_servico = None
@@ -81,7 +81,7 @@ class ManterHorarioUI:
                 servicos,
                 next((i for i, s in enumerate(servicos) if s.get_id() == id_servico), None),
             )
-            if st.button("Atualizar"):
+            if st.button("Atualizar", type="primary"):
                 try:
                     id_cliente = None
                     id_servico = None
@@ -102,7 +102,7 @@ class ManterHorarioUI:
         if len(horarios) == 0: st.write("Nenhum horário cadastrado")
         else:
             op = st.selectbox("Exclusão de Horários", horarios)
-            if st.button("Excluir"):
+            if st.button("Excluir", type="primary"):
                 try:
                     Service.horario_excluir(op.get_id())
                     st.success("Horário excluído com sucesso")

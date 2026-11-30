@@ -35,7 +35,7 @@ class ManterClienteUI:
         if foto:
             st.image(foto, width=150, caption="Pré-visualização da foto")
 
-        if st.button("Inserir"):
+        if st.button("Inserir", type="primary"):
             try:
                 Service.cliente_inserir(nome, email, fone, senha, foto.getvalue() if foto else None)
                 st.success("Cliente inserido com sucesso")
@@ -65,7 +65,7 @@ class ManterClienteUI:
             if foto:
                 st.image(foto, width=150, caption="Pré-visualização da nova foto")
 
-            if st.button("Atualizar"):
+            if st.button("Atualizar", type="primary"):
                 try:
                     id = op.get_id()
                     Service.cliente_atualizar(
@@ -83,7 +83,7 @@ class ManterClienteUI:
         if len(clientes) == 0: st.write("Nenhum cliente cadastrado")
         else:
             op = st.selectbox("Exclusão de Clientes", clientes)
-            if st.button("Excluir"):
+            if st.button("Excluir", type="primary"):
                 try:
                     id = op.get_id()
                     Service.cliente_excluir(id)

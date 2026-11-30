@@ -34,7 +34,7 @@ class ManterProfissionalUI:
         )
         if foto:
             st.image(foto, width=150, caption="Pré-visualização da foto")
-        if st.button("Inserir"):
+        if st.button("Inserir", type="primary"):
             try:
                 Service.profissional_inserir(nome, email, especialidade, senha, foto.getvalue() if foto else None)
                 st.success("Profissional inserido com sucesso")
@@ -63,7 +63,7 @@ class ManterProfissionalUI:
             if foto:
                 st.image(foto, width=150, caption="Pré-visualização da nova foto")
 
-            if st.button("Atualizar"):
+            if st.button("Atualizar", type="primary"):
                 try:
                     id = op.get_id()
                     Service.profissional_atualizar(id, nome, email, especialidade, senha, foto.getvalue() if foto else None)
@@ -78,7 +78,7 @@ class ManterProfissionalUI:
         if len(profissionais) == 0: st.write("Nenhum profissional cadastrado")
         else:
             op = st.selectbox("Exclusão de Profissionais", profissionais)
-            if st.button("Excluir"):
+            if st.button("Excluir", type="primary"):
                 try:
                     id = op.get_id()
                     Service.profissional_excluir(id)
@@ -87,4 +87,3 @@ class ManterProfissionalUI:
                     st.rerun()
                 except ValueError as erro:
                     st.error(erro)
-                

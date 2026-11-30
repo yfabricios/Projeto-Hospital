@@ -20,7 +20,7 @@ class PerfilProfissionalUI:
         )
         if foto:
             st.image(foto, width=150, caption="Pré-visualização da nova foto")
-        if st.button("Atualizar"): 
+        if st.button("Atualizar", type="primary"): 
             try:
                 id = op.get_id()
                 Service.profissional_atualizar(

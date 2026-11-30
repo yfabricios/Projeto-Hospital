@@ -46,7 +46,7 @@ class ManterServicoUI:
             index=None,
             key="servico_profissional_inserir",
         )
-        if st.button("Inserir"):
+        if st.button("Inserir", type="primary"):
             try:
                 if profissional is None:
                     raise ValueError("Selecione um profissional para o serviço")
@@ -81,7 +81,7 @@ class ManterServicoUI:
                 index=index_profissional,
                 key="servico_profissional_atualizar",
             )
-            if st.button("Atualizar"):
+            if st.button("Atualizar", type="primary"):
                 try:
                     if profissional is None:
                         raise ValueError("Selecione um profissional para o serviço")
@@ -101,7 +101,7 @@ class ManterServicoUI:
         if len(servicos) == 0: st.write("Nenhum serviço cadastrado")
         else:
             op = st.selectbox("Exclusão de Serviços", servicos)
-            if st.button("Excluir"):
+            if st.button("Excluir", type="primary"):
                 try:
                     id = op.get_id()
                     Service.servico_excluir(id)

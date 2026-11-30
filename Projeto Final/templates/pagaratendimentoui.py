@@ -19,7 +19,7 @@ class PagarAtendimentoUI:
         else:
             atendimento = st.selectbox("Informe o atendimento", meus_atendimentos)
             st.write("Total:", atendimento.get_total())
-            if st.button("Pagar"):
+            if st.button("Pagar", type="primary"):
                 Service.atendimento_atualizar(atendimento.get_id(), atendimento.get_data(), atendimento.get_queixa_principal() ,atendimento.get_historico_saude(), atendimento.get_avaliacao(), atendimento.get_prescricao(), atendimento.get_id_horario(), atendimento.get_total(), True)
                 st.success("Atendimento pago")
                 time.sleep(2)
