@@ -13,30 +13,21 @@ class Profissional:
         if id < 0: raise ValueError("Id deve ser positivo")
         self.__id = id
 
-    try:   
-        def set_nome(self, nome):
-            if nome == "": raise ValueError("Nome deve ser informado")
-            self.__nome = nome
-    except ValueError as e:
-        print('Não tem nada escrito: ', e)
-        
-    try:
-        def set_email(self, email):
-                if email == "": raise ValueError("E-mail deve ser informado")
-                self.__email = email
-    except ValueError as e:
-        print('Não tem nada escrito: ', e)
+    def set_nome(self, nome):
+        if nome == "": raise ValueError("Nome deve ser informado")
+        self.__nome = nome
+
+    def set_email(self, email):
+        if email == "": raise ValueError("E-mail deve ser informado")
+        self.__email = email
 
     def set_especialidade(self, especialidade):
-            if especialidade == "": raise ValueError("Especialidade deve ser informada")
-            self.__especialidade = especialidade
+        if especialidade == "": raise ValueError("Especialidade deve ser informada")
+        self.__especialidade = especialidade
 
-    try:
-        def set_senha(self, senha):
-            if senha == "": raise ValueError("Senha deve ser informada")
-            self.__senha = senha
-    except ValueError as e:
-        print('Não tem nada escrito: ', e)
+    def set_senha(self, senha):
+        if senha == "": raise ValueError("Senha deve ser informada")
+        self.__senha = senha
         
     def set_foto(self, foto): self.__foto = foto
 

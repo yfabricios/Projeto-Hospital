@@ -52,9 +52,6 @@ class Service:
 
     @staticmethod
     def cliente_excluir(id):
-        for obj in Service.horario_listar():
-            if obj.get_id_cliente() == id:
-                raise ValueError("Cliente possui horário agendado: não é possível excluir")
         ClienteDAO().excluir(id)
 
     @staticmethod
@@ -181,9 +178,6 @@ class Service:
 
     @staticmethod
     def horario_excluir(id):
-        for obj in Service.horario_listar():
-            if obj.get_id() == id and obj.get_id_cliente():
-                raise ValueError("Horário já agendado por um cliente: não é possível excluir")
         HorarioDAO().excluir(id)
 
     @staticmethod

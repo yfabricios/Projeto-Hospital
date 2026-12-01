@@ -30,13 +30,9 @@ class TotalizarAtendimentoUI:
         inicio_mes = hoje.replace(day=1)
         coluna_inicio, coluna_final = st.columns(2)
         with coluna_inicio:
-            data_inicial = st.date_input(
-                "Data inicial", value=inicio_mes, format="DD/MM/YYYY"
-            )
+            data_inicial = st.date_input("Data inicial", value=inicio_mes, format="DD/MM/YYYY")
         with coluna_final:
-            data_final = st.date_input(
-                "Data final", value=hoje, format="DD/MM/YYYY"
-            )
+            data_final = st.date_input("Data final", value=hoje, format="DD/MM/YYYY")
 
         if data_inicial > data_final:
             st.error("A data inicial não pode ser posterior à data final.")

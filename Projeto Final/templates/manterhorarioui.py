@@ -101,6 +101,10 @@ class ManterHorarioUI:
         horarios = Service.horario_listar()
         if len(horarios) == 0: st.write("Nenhum horário cadastrado")
         else:
+            st.warning(
+                "Excluir um horário também apaga o atendimento e o pagamento "
+                "vinculados, se existirem."
+            )
             op = st.selectbox("Exclusão de Horários", horarios)
             if st.button("Excluir", type="primary"):
                 try:

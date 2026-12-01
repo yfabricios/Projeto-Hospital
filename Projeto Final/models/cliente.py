@@ -9,40 +9,25 @@ class Cliente:
         self.set_senha(senha)
         self.set_foto(foto)
     
-    try:
-        def set_id(self, id):
-            if id < 0: raise ValueError("Id deve ser positivo")
-            self.__id = id
-    except ValueError as e:
-        print('id menor que zero: ', e)
+    def set_id(self, id):
+        if id < 0: raise ValueError("Id deve ser positivo")
+        self.__id = id
 
-    try:
-        def set_nome(self, nome):
-            if nome == "": raise ValueError("Nome deve ser informado")
-            self.__nome = nome
-    except ValueError as e:
-        print('Não tem nada escrito: ', e)
+    def set_nome(self, nome):
+        if nome == "": raise ValueError("Nome deve ser informado")
+        self.__nome = nome
 
-    try:
-        def set_email(self, email):
-            if email == "": raise ValueError("E-mail deve ser informado")
-            self.__email = email
-    except ValueError as e:
-        print('Não tem nada escrito: ', e)
+    def set_email(self, email):
+        if email == "": raise ValueError("E-mail deve ser informado")
+        self.__email = email
 
-    try:
-        def set_fone(self, fone):
-            if fone == "": raise ValueError("Fone deve ser informado")
-            self.__fone = fone
-    except ValueError as e:
-        print('Não tem nada escrito: ', e)
+    def set_fone(self, fone):
+        if fone == "": raise ValueError("Fone deve ser informado")
+        self.__fone = fone
 
-    try:
-        def set_senha(self, senha):
-            if senha == "": raise ValueError("Senha deve ser informada")
-            self.__senha = senha
-    except ValueError as e:
-        print('Não tem nada escrito: ', e)
+    def set_senha(self, senha):
+        if senha == "": raise ValueError("Senha deve ser informada")
+        self.__senha = senha
         
     def set_foto(self, foto): self.__foto = foto
 
