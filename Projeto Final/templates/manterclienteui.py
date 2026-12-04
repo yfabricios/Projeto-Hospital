@@ -82,10 +82,7 @@ class ManterClienteUI:
         clientes = Service.cliente_listar()
         if len(clientes) == 0: st.write("Nenhum cliente cadastrado")
         else:
-            st.warning(
-                "Excluir o cliente também apaga seus horários e atendimentos "
-                "vinculados, inclusive pagamentos registrados."
-            )
+            st.warning("Excluir o cliente também apaga seus horários e atendimentos vinculados, inclusive pagamentos registrados.")
             op = st.selectbox("Exclusão de Clientes", clientes)
             if st.button("Excluir", type="primary"):
                 try:

@@ -18,18 +18,16 @@ class ManterServicoUI:
         else:
             list_dic = []
             for obj in servicos:
-                profissional = Service.profissional_listar_id(
-                    obj.get_id_profissional()
-                )
+                profissional = Service.profissional_listar_id(obj.get_id_profissional())
                 list_dic.append(
                     {
                         "id": obj.get_id(),
                         "descricao": obj.get_descricao(),
                         "valor": obj.get_valor(),
                         "profissional": (
-                            profissional.get_nome()
-                            if profissional
-                            else "Sem profissional vinculado"
+                        profissional.get_nome()
+                        if profissional
+                        else "Sem profissional vinculado"
                         ),
                     }
                 )
@@ -38,7 +36,6 @@ class ManterServicoUI:
 
     def inserir():
         profissionais = Service.profissional_listar()
-        descr = st.text_input("Informe a descrição")
         valor = st.text_input("Informe o valor")
         profissional = st.selectbox(
             "Informe o profissional",
@@ -46,13 +43,22 @@ class ManterServicoUI:
             index=None,
             key="servico_profissional_inserir",
         )
+        servicos_disponiveis = (
+            Service.SERVICOS_POR_ESPECIALIDADE.get(profissional.get_especialidade(), ())
+            if profissional is not None
+            else ()
+        )
+        descr = st.selectbox(
+            "Informe a descrição",
+            servicos_disponiveis,
+            index=None,
+            key="servico_descricao_inserir",
+        )
         if st.button("Inserir", type="primary"):
             try:
-                if profissional is None:
-                    raise ValueError("Selecione um profissional para o serviço")
-                Service.servico_inserir(
-                    descr, float(valor), profissional.get_id()
-                )
+                if profissional is None: raise ValueError("Selecione um profissional para o serviço")
+                if descr is None: raise ValueError("Selecione um serviço para o profissional")
+                Service.servico_inserir(descr, float(valor), profissional.get_id())
                 st.success("Serviço inserido com sucesso")
                 time.sleep(2)
                 st.rerun()
@@ -71,20 +77,30 @@ class ManterServicoUI:
                 (
                     i
                     for i, profissional in enumerate(profissionais)
-                    if profissional.get_id() == op.get_id_profissional()
-                ),
-                None,
+                    if profissional.get_id() == op.get_id_profissional()),None,)
+            profissional = st.selectbox("Informe o profissional", profissionais, index=index_profissional, key="servico_profissional_atualizar",)
+            servicos_disponiveis = (
+                Service.SERVICOS_POR_ESPECIALIDADE.get(profissional.get_especialidade(), ())
+                if profissional is not None
+                else ()
             )
-            profissional = st.selectbox(
-                "Informe o profissional",
-                profissionais,
-                index=index_profissional,
-                key="servico_profissional_atualizar",
+            index_descricao = (
+                servicos_disponiveis.index(op.get_descricao())
+                if op.get_descricao() in servicos_disponiveis
+                else None
+            )
+            descr = st.selectbox(
+                "Informe a nova descrição",
+                servicos_disponiveis,
+                index=index_descricao,
+                key="servico_descricao_atualizar",
             )
             if st.button("Atualizar", type="primary"):
                 try:
                     if profissional is None:
                         raise ValueError("Selecione um profissional para o serviço")
+                    if descr is None:
+                        raise ValueError("Selecione um serviço para o profissional")
                     id = op.get_id()
                     Service.servico_atualizar(
                         id, descr, float(valor), profissional.get_id()

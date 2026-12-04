@@ -12,6 +12,47 @@ from dao_sql.atendimentodao import AtendimentoDAO
 from datetime import datetime, timedelta
 
 class Service:
+    SERVICOS_POR_ESPECIALIDADE = {
+        "Cardiologista": (
+            "Consulta cardiológica",
+            "Eletrocardiograma",
+            "Avaliação cardiovascular",
+        ),
+        "Psiquiatra": (
+            "Consulta psiquiátrica",
+            "Acompanhamento psiquiátrico",
+            "Avaliação psiquiátrica",
+        ),
+        "Dentista": (
+            "Consulta odontológica",
+            "Limpeza dentária",
+            "Restauração dentária",
+        ),
+        "Dermatologista": (
+            "Consulta dermatológica",
+            "Exame dermatológico",
+            "Dermatoscopia",
+        ),
+        "Oftalmologista": (
+            "Consulta oftalmológica",
+            "Exame de acuidade visual",
+            "Mapeamento de retina",
+        ),
+    }
+
+    @staticmethod
+    def _validar_especialidade(especialidade):
+        if especialidade not in Service.SERVICOS_POR_ESPECIALIDADE:
+            raise ValueError("Selecione uma especialidade válida")
+
+    @staticmethod
+    def _validar_servico_especialidade(descricao, especialidade):
+        Service._validar_especialidade(especialidade)
+        if descricao not in Service.SERVICOS_POR_ESPECIALIDADE[especialidade]:
+            raise ValueError(
+                "O serviço selecionado não corresponde à especialidade do profissional"
+            )
+
     @staticmethod
     def cliente_inserir(nome, email, fone, senha, foto=None):
         if email == "admin": raise ValueError('E-mail reservado para o admin')
@@ -65,11 +106,13 @@ class Service:
     
     @staticmethod
     def servico_inserir(descricao, valor, id_profissional):
-        for obj in Service.servico_listar():
-            if obj.get_descricao() == descricao:
-                raise ValueError("Serviço já cadastrado")
-        if Service.profissional_listar_id(id_profissional) is None:
+        profissional = Service.profissional_listar_id(id_profissional)
+        if profissional is None:
             raise ValueError("Selecione um profissional válido para o serviço")
+        Service._validar_servico_especialidade(descricao, profissional.get_especialidade())
+        for obj in Service.servico_listar():
+            if (obj.get_id_profissional() == id_profissional and obj.get_descricao() == descricao):
+                raise ValueError("Serviço já cadastrado")
         c = Servico(0, descricao, valor, id_profissional)
         ServicoDAO().inserir(c)
 
@@ -92,29 +135,24 @@ class Service:
 
     @staticmethod
     def servico_atualizar(id, descricao, valor, id_profissional):
-        for obj in Service.servico_listar():
-            if obj.get_id() != id and obj.get_descricao() == descricao:
-                raise ValueError("Descrição já cadastrada em outro serviço")
-
         servico_atual = Service.servico_listar_id(id)
         if servico_atual is None:
             raise ValueError("Serviço não encontrado")
+        profissional = Service.profissional_listar_id(id_profissional)
+        if profissional is None:
+            raise ValueError("Selecione um profissional válido para o serviço")
+        Service._validar_servico_especialidade(descricao, profissional.get_especialidade())
+        for obj in Service.servico_listar():
+            if (obj.get_id() != id and obj.get_id_profissional() == id_profissional and obj.get_descricao() == descricao):
+                raise ValueError("Descrição já cadastrada em outro serviço")
         if servico_atual.get_id_profissional() != id_profissional:
             horarios_do_servico = [
                 horario
                 for horario in Service.horario_listar()
                 if horario.get_id_servico() == id
             ]
-            if any(
-                horario.get_id_profissional() != id_profissional
-                for horario in horarios_do_servico
-            ):
-                raise ValueError(
-                    "O serviço possui horários vinculados a outro profissional"
-                )
-        if Service.profissional_listar_id(id_profissional) is None:
-            raise ValueError("Selecione um profissional válido para o serviço")
-
+            for horario in horarios_do_servico:
+                if horario.get_id_profissional() != id_profissional: raise ValueError("O serviço possui horários vinculados a outro profissional")
         c = Servico(id, descricao, valor, id_profissional)
         ServicoDAO().atualizar(c)
 
@@ -169,12 +207,11 @@ class Service:
         if id_servico is None:
             return
         servico = Service.servico_listar_id(id_servico)
-        if servico is None:
-            raise ValueError("O serviço selecionado não foi encontrado")
-        if servico.get_id_profissional() != id_profissional:
-            raise ValueError(
-                "O serviço selecionado não está vinculado a esse profissional"
-            )
+        if servico is None: raise ValueError("O serviço selecionado não foi encontrado")
+        if servico.get_id_profissional() != id_profissional: raise ValueError("O serviço selecionado não está vinculado a esse profissional")
+        profissional = Service.profissional_listar_id(id_profissional)
+        if profissional is None: raise ValueError("O profissional selecionado não foi encontrado")
+        Service._validar_servico_especialidade(servico.get_descricao(), profissional.get_especialidade())
 
     @staticmethod
     def horario_excluir(id):
@@ -204,16 +241,14 @@ class Service:
 
     @staticmethod
     def profissional_inserir(nome, email, especialidade, senha, foto=None):
-        if email == "admin": 
-            raise ValueError('E-mail reservado para o admin')
+        Service._validar_especialidade(especialidade)
+        if email == "admin": raise ValueError('E-mail reservado para o admin')
 
         for obj in Service.cliente_listar():
-            if obj.get_email() == email: 
-                raise ValueError("E-mail já cadastrado em um cliente")
+            if obj.get_email() == email: raise ValueError("E-mail já cadastrado em um cliente")
 
         for obj in Service.profissional_listar():
-            if obj.get_email() == email: 
-                raise ValueError("E-mail já cadastrado em outro profissional")
+            if obj.get_email() == email: raise ValueError("E-mail já cadastrado em outro profissional")
             
         obj = Profissional(0, nome, email, especialidade, senha, foto)
         ProfissionalDAO().inserir(obj)
@@ -228,18 +263,19 @@ class Service:
         return ProfissionalDAO().listar_id(id)
     @staticmethod
     def profissional_atualizar(id, nome, email, especialidade, senha, foto=None):
-        if email == "admin": 
-            raise ValueError('E-mail reservado para o admin')
+        Service._validar_especialidade(especialidade)
+        if email == "admin": raise ValueError('E-mail reservado para o admin')
 
         for obj in Service.cliente_listar():
-            if obj.get_email() == email: 
-                raise ValueError("E-mail já cadastrado em um cliente")
+            if obj.get_email() == email: raise ValueError("E-mail já cadastrado em um cliente")
 
         for obj in Service.profissional_listar():
-            if obj.get_id() != id and obj.get_email() == email: 
-                raise ValueError("E-mail já cadastrado em outro profissional")
+            if obj.get_id() != id and obj.get_email() == email: raise ValueError("E-mail já cadastrado em outro profissional")
             
         atual = Service.profissional_listar_id(id)
+        if atual is not None and atual.get_especialidade() != especialidade:
+            for servico in Service.servico_listar_profissional(id):
+                Service._validar_servico_especialidade(servico.get_descricao(), especialidade)
         if foto is None and atual is not None:
             foto = atual.get_foto()
         obj = Profissional(id, nome, email, especialidade, senha, foto)
@@ -360,8 +396,8 @@ class Service:
         resultados = []
         for atendimento in Service.atendimento_listar():
             data_atendimento = atendimento.get_data().date()
-            if not data_inicial <= data_atendimento <= data_final:
-                continue
+            if data_inicial <= data_atendimento <= data_final:
+                pass
 
             horario = horarios.get(atendimento.get_id_horario())
             if horario is None:
