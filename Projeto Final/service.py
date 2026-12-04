@@ -42,16 +42,12 @@ class Service:
 
     @staticmethod
     def _validar_especialidade(especialidade):
-        if especialidade not in Service.SERVICOS_POR_ESPECIALIDADE:
-            raise ValueError("Selecione uma especialidade válida")
+        if especialidade not in Service.SERVICOS_POR_ESPECIALIDADE: raise ValueError("Selecione uma especialidade válida")
 
     @staticmethod
     def _validar_servico_especialidade(descricao, especialidade):
         Service._validar_especialidade(especialidade)
-        if descricao not in Service.SERVICOS_POR_ESPECIALIDADE[especialidade]:
-            raise ValueError(
-                "O serviço selecionado não corresponde à especialidade do profissional"
-            )
+        if descricao not in Service.SERVICOS_POR_ESPECIALIDADE[especialidade]: raise ValueError("O serviço selecionado não corresponde à especialidade do profissional")
 
     @staticmethod
     def cliente_inserir(nome, email, fone, senha, foto=None):
