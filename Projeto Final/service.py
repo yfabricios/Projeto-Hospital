@@ -1,4 +1,3 @@
-from multiprocessing.sharedctypes import Value
 from models.cliente import Cliente
 from dao_sql.clientedao import ClienteDAO
 from models.servico import Servico
@@ -12,7 +11,7 @@ from dao_sql.atendimentodao import AtendimentoDAO
 from datetime import datetime, timedelta
 
 class Service:
-    SERVICOS_POR_ESPECIALIDADE = {
+    servicos_por_especialidade = {
         "Cardiologista": (
             "Consulta cardiológica",
             "Eletrocardiograma",
@@ -42,12 +41,13 @@ class Service:
 
     @staticmethod
     def _validar_especialidade(especialidade):
-        if especialidade not in Service.SERVICOS_POR_ESPECIALIDADE: raise ValueError("Selecione uma especialidade válida")
+        if especialidade not in Service.servicos_por_especialidade: raise ValueError("Selecione uma especialidade válida")
+        
 
     @staticmethod
     def _validar_servico_especialidade(descricao, especialidade):
         Service._validar_especialidade(especialidade)
-        if descricao not in Service.SERVICOS_POR_ESPECIALIDADE[especialidade]: raise ValueError("O serviço selecionado não corresponde à especialidade do profissional")
+        if descricao not in Service.servicos_por_especialidade[especialidade]: raise ValueError("O serviço selecionado não corresponde à especialidade do profissional")
 
     @staticmethod
     def cliente_inserir(nome, email, fone, senha, foto=None):

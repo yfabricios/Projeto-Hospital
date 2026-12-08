@@ -55,23 +55,9 @@ class VisualizarPerfilUI:
             if st.button("Salvar foto de perfil"):
                 try:
                     if tipo == "cliente":
-                        Service.cliente_atualizar(
-                            usuario.get_id(),
-                            usuario.get_nome(),
-                            usuario.get_email(),
-                            usuario.get_fone(),
-                            usuario.get_senha(),
-                            foto.getvalue(),
-                        )
+                        Service.cliente_atualizar(usuario.get_id(), usuario.get_nome(), usuario.get_email(), usuario.get_fone(), usuario.get_senha(), foto.getvalue(),)
                     else:
-                        Service.profissional_atualizar(
-                            usuario.get_id(),
-                            usuario.get_nome(),
-                            usuario.get_email(),
-                            usuario.get_especialidade(),
-                            usuario.get_senha(),
-                            foto.getvalue(),
-                        )
+                        Service.profissional_atualizar(usuario.get_id(), usuario.get_nome(), usuario.get_email(), usuario.get_especialidade(), usuario.get_senha(), foto.getvalue(),)
                     st.success("Foto de perfil atualizada")
                     st.rerun()
                 except ValueError as erro:

@@ -24,7 +24,7 @@ class ManterProfissionalUI:
     def inserir():
         nome = st.text_input("Informe o nome")
         email = st.text_input("Informe o e-mail")
-        especialidade = st.selectbox("Informe a especialidade", list(Service.SERVICOS_POR_ESPECIALIDADE),)
+        especialidade = st.selectbox("Informe a especialidade", list(Service.servicos_por_especialidade.keys()),)
         senha = st.text_input("Informe a senha", type="password")
         foto = st.file_uploader(
             "Adicionar foto do profissional",
@@ -50,12 +50,8 @@ class ManterProfissionalUI:
             op = st.selectbox("Atualização de Profissionais", profissionais)
             nome = st.text_input("Informe o novo nome", op.get_nome())
             email = st.text_input("Informe o novo email", op.get_email())
-            especialidades = list(Service.SERVICOS_POR_ESPECIALIDADE)
-            especialidade = st.selectbox(
-                "Informe a nova especialidade",
-                especialidades,
-                index=(
-                    especialidades.index(op.get_especialidade())
+            especialidades = list(Service.servicos_por_especialidade.keys())
+            especialidade = st.selectbox("Informe a nova especialidade", especialidades, index=(especialidades.index(op.get_especialidade())
                     if op.get_especialidade() in especialidades
                     else None
                 ),)
